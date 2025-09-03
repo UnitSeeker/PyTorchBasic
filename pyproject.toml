@@ -1,0 +1,101 @@
+[tool.poetry]
+name = "pytorch-learning"
+version = "0.1.0"
+description = "PyTorch learning examples and tutorials"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "models"}, {include = "tools"}]
+
+[tool.poetry.dependencies]
+python = "^3.8"
+# Core dependencies for testing infrastructure
+numpy = "^1.20.0"
+PyYAML = "^6.0"
+requests = "^2.28.0"
+
+# Optional dependencies - install manually if needed:
+# torch = "^1.10.0"
+# torchvision = "^0.11.0" 
+# torchsummary = "^1.5.0"
+# matplotlib = "^3.5.0"
+# pandas = "^1.5.0"
+# Pillow = "^9.0.0"
+# tqdm = "^4.60.0"
+# tensorboard = "^2.10.0"
+# opencv-python = "^4.6.0"
+# scikit-image = "^0.19.0"
+# h5py = "^3.7.0"
+# beautifulsoup4 = "^4.11.0"
+# jupyter = "^1.0.0"
+# ipywidgets = "^8.0.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.0.0"
+pytest-cov = "^4.0.0"
+pytest-mock = "^3.10.0"
+autopep8 = "^2.0.0"
+pycodestyle = "^2.9.0"
+
+[tool.poetry.scripts]
+test = "pytest:main"
+tests = "pytest:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=models",
+    "--cov=tools",
+    "--cov=codes",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+    "--cov-fail-under=80",
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow running tests",
+]
+
+[tool.coverage.run]
+source = ["models", "tools", "codes"]
+omit = [
+    "*/tests/*",
+    "*/test_*",
+    "*/__pycache__/*",
+    "*/venv/*",
+    "*/.venv/*",
+    "setup.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.coverage.xml]
+output = "coverage.xml"
